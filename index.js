@@ -16,7 +16,6 @@ document.addEventListener("keydown", event => {
 }
 );
 
-
 const start = () => {
     if (running) {
         alert("Already running")
@@ -41,18 +40,19 @@ const start = () => {
 }
 
 const stop = () =>{
-    if(timerId!==null){
+    if(timerId !== null){
         clearInterval(timerId);
     }
     running = false;
 }
 
 const reset = () => {
+    if (timerId !== null) {
+        clearInterval(timerId);
+    }
     ms = 0;
     seconds = 0;
     minutes = 0;
     document.getElementById("time").textContent=`00:00:00`
     running = false;
 }
-
-//document.getElementById("time").textContent=`${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}:${ms.toString().padStart(2, '0')}`
